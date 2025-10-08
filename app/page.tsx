@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { WalletProvider } from "@/hooks/use-wallet";
-import { DashboardPage } from "@/components/dashboard-page";
+import { ModernDashboard } from "@/components/modern-dashboard";
 
 export const metadata: Metadata = {
   title: "Dashboard | BareBTC Lending",
@@ -8,9 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return (
-    <WalletProvider>
-      <DashboardPage />
-    </WalletProvider>
-  );
+  return <ModernDashboard />;
 }

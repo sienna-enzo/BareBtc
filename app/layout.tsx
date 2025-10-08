@@ -8,12 +8,13 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { MobileNavbar } from "@/components/mobile-navbar";
 import { Toaster } from "@/components/ui/toaster";
 import { WalletProvider } from "@/hooks/use-wallet";
+import { AnimatedBackground } from "@/components/animated-background";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "BareBTC Lending",
-  description: "A DeFi lending platform for Bitcoin",
+  title: "BareBTC | DeFi Lending Platform",
+  description: "Decentralized lending platform for Bitcoin. Borrow and lend sBTC with dynamic credit scores on the Stacks blockchain.",
 };
 
 export default function RootLayout({
@@ -32,14 +33,15 @@ export default function RootLayout({
             forcedTheme="dark"
           >
             <SidebarProvider>
-              <div className="flex min-h-screen min-w-full">
-                {/* Desktop Sidebar */}
+              <div className="flex min-h-screen min-w-full relative">
+                <div className="gradient-mesh-bg" />
+                <div className="grid-pattern fixed inset-0 z-[1]" />
+                <AnimatedBackground />
+
                 <AppSidebar />
-                {/* Main Content */}
-                <main className="flex-1 grid-bg relative">
-                  {/* Mobile Navbar */}
+
+                <main className="flex-1 relative z-10">
                   <MobileNavbar />
-                  {/* Page Content with padding for mobile navbar */}
                   <div className="md:pt-0 pt-16">{children}</div>
                 </main>
               </div>
